@@ -1748,8 +1748,8 @@ onMounted(async () => {
 
 .tabs-nav {
   display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
   padding-bottom: 2px;
 }
 
@@ -1757,10 +1757,11 @@ onMounted(async () => {
   background: transparent;
   border: none;
   outline: none;
-  padding: 0.85rem 1.25rem;
-  font-size: 0.9375rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #64748b;
+  white-space: nowrap;
   border-radius: 8px 8px 0 0;
   display: flex;
   align-items: center;

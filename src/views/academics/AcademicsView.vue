@@ -1266,7 +1266,7 @@ onMounted(() => {
             @click="handleBatchGenerateNctb('ALL')"
           />
           <Button
-            label="+ Add Custom Class Level"
+            label="Add Custom Class Level"
             icon="pi pi-plus"
             severity="secondary"
             outlined
@@ -3989,6 +3989,23 @@ onMounted(() => {
 </template>
 
 <style scoped>
+/* Match the shared DataTableWrapper look used on every other page */
+.custom-table :deep(.p-datatable-thead > tr > th) {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.custom-table :deep(.p-datatable-tbody > tr > td) {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
 .academics-page {
   display: flex;
   flex-direction: column;

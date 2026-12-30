@@ -893,7 +893,7 @@ onMounted(async () => {
 
         <Column field="name" header="Full Name">
           <template #body="{ data }">
-            <div class="student-name-box">
+            <div class="student-name-box flex flex-col gap-0.5 leading-snug">
               <span
                 class="font-bold text-slate-800 cursor-pointer hover:text-emerald-700 transition"
                 @click="handleViewStudent(data.id)"

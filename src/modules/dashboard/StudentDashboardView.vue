@@ -684,7 +684,7 @@ onMounted(() => {
             <div class="kpi-icon"><i class="pi pi-star"></i></div>
           </div>
           <div class="kpi-content">
-            <h2 class="kpi-number">GPA {{ current.kpis.latest_gpa.toFixed(2) }}</h2>
+            <h2 class="kpi-number">GPA {{ Number(current.kpis.latest_gpa ?? 0).toFixed(2) }}</h2>
             <span class="kpi-meta">Grade <strong>{{ current.kpis.latest_grade }}</strong> (Half-Yearly Examination)</span>
           </div>
         </div>
@@ -914,7 +914,7 @@ onMounted(() => {
                   <span class="result-date">Published on {{ res.published_formatted }}</span>
                 </div>
                 <div class="result-gpa-badge">
-                  <span class="gpa-score">GPA {{ res.gpa.toFixed(2) }}</span>
+                  <span class="gpa-score">GPA {{ Number(res.gpa ?? 0).toFixed(2) }}</span>
                   <span class="grade-letter">{{ res.final_grade }}</span>
                 </div>
               </div>
@@ -931,7 +931,7 @@ onMounted(() => {
                   <span class="font-medium text-slate-800">{{ subj.subject }}</span>
                   <span class="font-bold">{{ subj.marks }}</span>
                   <span class="grade-badge">{{ subj.grade }}</span>
-                  <span class="font-semibold">{{ subj.gpa.toFixed(1) }}</span>
+                  <span class="font-semibold">{{ Number(subj.gpa ?? 0).toFixed(1) }}</span>
                 </div>
               </div>
 

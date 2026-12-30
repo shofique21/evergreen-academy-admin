@@ -1,4 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+/*
+ * Tailwind utilities used throughout the templates (flex, gap-*, p-*, text-*, grid-cols-*, colors).
+ * Preflight is intentionally not imported; the small reset in `@layer base` below replaces it.
+ * Layer order: theme < base < utilities < unlayered (PrimeVue + component <style> blocks).
+ * So utilities override the reset, and component styles still win over utilities.
+ */
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source './';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
 
 :root {
   /* Brand Primary Palette: Evergreen Emerald */
@@ -49,7 +65,7 @@
   --color-purple-border: #e9d5ff;
 
   /* Typography */
-  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Radius & Shadows */
@@ -69,10 +85,43 @@
   --topbar-height: 64px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.25;
+  }
+
+  /* Form controls don't inherit typography by default */
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Utility-styled buttons start blank, as the markup assumes (PrimeVue/component buttons override this) */
+  button {
+    background-color: transparent;
+    border: 0 solid;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  th, td {
+    vertical-align: middle;
+  }
+
+  img, svg {
+    max-width: 100%;
+  }
 }
 
 body {
@@ -80,8 +129,13 @@ body {
   background-color: var(--surface-50);
   color: var(--surface-800);
   min-height: 100vh;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.text-muted {
+  color: var(--surface-500);
 }
 
 /* Custom Scrollbar */

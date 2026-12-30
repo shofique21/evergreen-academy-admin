@@ -342,7 +342,7 @@ async function runReconciliation() {
 
         <Column field="invoiceNumber" header="Invoice #" sortable>
           <template #body="{ data }">
-            <span class="invoice-badge">{{ data.invoiceNumber }}</span>
+            <span class="invoice-badge whitespace-nowrap">{{ data.invoiceNumber }}</span>
           </template>
         </Column>
 
@@ -383,7 +383,7 @@ async function runReconciliation() {
 
         <Column field="createdAt" header="Timestamp" sortable>
           <template #body="{ data }">
-            <span class="text-xs text-slate-500">{{ formatDateTime(data.createdAt) }}</span>
+            <span class="text-xs text-slate-500 whitespace-nowrap">{{ formatDateTime(data.createdAt) }}</span>
           </template>
         </Column>
       </DataTableWrapper>

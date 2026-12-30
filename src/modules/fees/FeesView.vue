@@ -815,7 +815,7 @@ function formatCurrency(amount: number | string | null | undefined): string {
             @click="handleSeedDemoMatrix"
           />
           <Button
-            label="⚡ Run Automated Billing Batch"
+            label="Run Automated Billing Batch"
             icon="pi pi-bolt"
             severity="primary"
             size="small"
@@ -965,7 +965,7 @@ function formatCurrency(amount: number | string | null | undefined): string {
             </option>
           </select>
           <Button
-            label="➕ Configure Structure Price"
+            label="Configure Structure Price"
             icon="pi pi-plus"
             size="small"
             severity="primary"
@@ -1070,7 +1070,7 @@ function formatCurrency(amount: number | string | null | undefined): string {
         </div>
         <div class="action-wrap">
           <Button
-            label="➕ New Category"
+            label="New Category"
             icon="pi pi-folder-plus"
             size="small"
             severity="secondary"
@@ -1078,7 +1078,7 @@ function formatCurrency(amount: number | string | null | undefined): string {
             @click="categoryModalVisible = true"
           />
           <Button
-            label="➕ New Fee Head"
+            label="New Fee Head"
             icon="pi pi-plus"
             size="small"
             severity="primary"
@@ -1136,7 +1136,7 @@ function formatCurrency(amount: number | string | null | undefined): string {
         </div>
         <div class="action-wrap">
           <Button
-            label="⚡ Bulk Assign Service/Fee Plan"
+            label="Bulk Assign Service/Fee Plan"
             icon="pi pi-bolt"
             size="small"
             severity="primary"
@@ -1301,7 +1301,7 @@ function formatCurrency(amount: number | string | null | undefined): string {
             </p>
           </div>
           <Button
-            label="⚡ Run Billing Batch Now"
+            label="Run Billing Batch Now"
             icon="pi pi-bolt"
             severity="success"
             size="small"
@@ -2465,15 +2465,16 @@ function formatCurrency(amount: number | string | null | undefined): string {
   border-radius: 1rem;
   border: 1px solid rgba(226, 232, 240, 0.8);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-  overflow-x: auto;
+  flex-wrap: wrap;
 }
 
 .tab-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.15rem;
+  padding: 0.6rem 1rem;
   border-radius: 0.75rem;
+  white-space: nowrap;
   font-size: 0.8125rem;
   font-weight: 600;
   color: #64748b;

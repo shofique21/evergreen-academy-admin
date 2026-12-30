@@ -27,7 +27,7 @@ const demoProfiles: DemoProfile[] = [
   {
     id: 'super_admin',
     roleName: 'Super Admin',
-    personName: 'Dr. A. K. Azad',
+    personName: 'Shahin Alam',
     email: 'superadmin@evergreen.edu.bd',
     pass: 'SuperAdmin123!@#',
     icon: 'pi-shield',
@@ -35,7 +35,7 @@ const demoProfiles: DemoProfile[] = [
   },
   {
     id: 'admin',
-    roleName: 'Principal',
+    roleName: 'School Admin',
     personName: 'Syed Mahbubur Rahman',
     email: 'schooladmin@evergreen.edu.bd',
     pass: 'Admin123!@#',
@@ -46,7 +46,7 @@ const demoProfiles: DemoProfile[] = [
     id: 'teacher',
     roleName: 'Faculty',
     personName: 'Mohammad Rafiqul Islam',
-    email: 'teacher@evergreen.edu.bd',
+    email: 'teacher1@evergreen.edu.bd',
     pass: 'Teacher123!@#',
     icon: 'pi-book',
     badgeColor: '#3b82f6',
@@ -72,7 +72,7 @@ const demoProfiles: DemoProfile[] = [
   {
     id: 'parent',
     roleName: 'Parent',
-    personName: 'Abdur Rahman',
+    personName: 'Mohammad Azizur Rahman',
     email: 'parent@evergreen.edu.bd',
     pass: 'Parent123!@#',
     icon: 'pi-users',

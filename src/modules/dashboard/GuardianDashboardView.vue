@@ -703,7 +703,7 @@ onMounted(() => {
             <div class="kpi-icon"><i class="pi pi-star"></i></div>
           </div>
           <div class="kpi-content">
-            <h2 class="kpi-number">GPA {{ current.academic_progress.latest_gpa.toFixed(2) }}</h2>
+            <h2 class="kpi-number">GPA {{ Number(current.academic_progress.latest_gpa ?? 0).toFixed(2) }}</h2>
             <span class="kpi-meta">
               Grade <strong>{{ current.academic_progress.latest_grade }}</strong> •
               Rank: Class <strong>#{{ current.academic_progress.class_rank }}</strong>
@@ -878,7 +878,7 @@ onMounted(() => {
                 <span class="term-sub">Class Rank: <strong>#{{ current.academic_progress.class_rank }}</strong> • Section Rank: <strong>#{{ current.academic_progress.section_rank }}</strong></span>
               </div>
               <div class="gpa-box">
-                <span class="gpa-val">GPA {{ current.academic_progress.published_result.gpa.toFixed(2) }}</span>
+                <span class="gpa-val">GPA {{ Number(current.academic_progress.published_result.gpa ?? 0).toFixed(2) }}</span>
                 <span class="grade-val">Grade {{ current.academic_progress.published_result.final_grade }}</span>
               </div>
             </div>
@@ -899,7 +899,7 @@ onMounted(() => {
                 <span class="font-medium text-slate-800">{{ row.subject }}</span>
                 <span class="font-bold">{{ row.marks }}</span>
                 <span class="grade-tag">{{ row.grade }}</span>
-                <span class="font-semibold">{{ row.gpa.toFixed(1) }}</span>
+                <span class="font-semibold">{{ Number(row.gpa ?? 0).toFixed(1) }}</span>
               </div>
             </div>
 

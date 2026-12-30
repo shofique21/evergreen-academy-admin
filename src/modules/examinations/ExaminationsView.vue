@@ -11,6 +11,7 @@ import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import Dialog from 'primevue/dialog'
 import Tag from 'primevue/tag'
+import { formatDate } from '@/utils/formatters'
 import type {
   Exam,
   ExamSubject,
@@ -912,7 +913,7 @@ function printReportCard() {
         <!-- ⚡ 1-Click Automation Action -->
         <Button
           v-if="canManageExams"
-          label="⚡ Seed & Automate Live Exam Cycle"
+          label="Seed & Automate Live Exam Cycle"
           icon="pi pi-bolt"
           class="p-button-help p-button-sm automation-btn font-bold"
           :loading="seedingDemo"
@@ -1035,13 +1036,13 @@ function printReportCard() {
       <div class="grid-layout">
         <!-- Exams Master Table -->
         <div class="main-card">
-          <div class="card-header d-flex justify-content-between align-items-center">
+          <div class="card-header flex justify-between items-center gap-3">
             <div>
               <h3>Institutional Examinations</h3>
               <span class="sub-text">Schedules, subject paper allocations and evaluation lifecycle</span>
             </div>
             <Button
-              label="⚡ Seed Mid-Term 2026"
+              label="Seed Mid-Term 2026"
               icon="pi pi-bolt"
               class="p-button-sm p-button-outlined p-button-help"
               :loading="seedingDemo"
@@ -1056,7 +1057,7 @@ function printReportCard() {
           >
             <Column field="name" header="Exam Title" sortable>
               <template #body="{ data }">
-                <div class="exam-title-cell">
+                <div class="exam-title-cell flex flex-col gap-0.5 leading-snug">
                   <strong>{{ data.name }}</strong>
                   <small>{{ data.academic_year?.name }} • {{ data.term?.name }}</small>
                 </div>
@@ -1065,7 +1066,7 @@ function printReportCard() {
 
             <Column header="Date Window">
               <template #body="{ data }">
-                <span>{{ data.start_date }} — {{ data.end_date }}</span>
+                <span class="whitespace-nowrap">{{ formatDate(data.start_date) }} – {{ formatDate(data.end_date) }}</span>
               </template>
             </Column>
 
@@ -1245,7 +1246,7 @@ function printReportCard() {
           <div class="action-buttons-group">
             <!-- ⚡ Auto-Fill Button -->
             <Button
-              label="⚡ Auto-Fill Realistic Marks"
+              label="Auto-Fill Realistic Marks"
               icon="pi pi-bolt"
               class="p-button-help p-button-sm"
               :loading="autoFillingMarks"
@@ -1420,14 +1421,14 @@ function printReportCard() {
       <div class="grid-layout">
         <!-- Submissions Awaiting Approval -->
         <div class="main-card">
-          <div class="card-header d-flex justify-content-between align-items-center">
+          <div class="card-header flex justify-between items-center gap-3">
             <div>
               <h3>Subject Submissions Ledger</h3>
               <span class="sub-text">Section marks submitted by faculty awaiting official approval</span>
             </div>
             <!-- ⚡ Approve All Button -->
             <Button
-              label="⚡ Approve All Pending"
+              label="Approve All Pending"
               icon="pi pi-check-circle"
               class="p-button-success p-button-sm"
               :loading="approvingAll"
@@ -1952,7 +1953,7 @@ function printReportCard() {
             </tr>
           </tbody>
         </table>
-        <Button label="+ Add Paper" icon="pi pi-plus" class="p-button-outlined p-button-sm mt-2" @click="addSubjectConfigRow" />
+        <Button label="Add Paper" icon="pi pi-plus" class="p-button-outlined p-button-sm mt-2" @click="addSubjectConfigRow" />
       </div>
       <template #footer>
         <Button label="Cancel" class="p-button-text" @click="configSubjectsDialogVisible = false" />

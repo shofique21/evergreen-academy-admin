@@ -313,11 +313,17 @@ onMounted(() => {
 
 .sidebar-nav {
   flex: 1;
-  padding: 1.25rem 0.75rem;
+  padding: 1rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.2rem;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .nav-section-title {
@@ -326,20 +332,21 @@ onMounted(() => {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #6ee7b7;
-  padding: 0 0.75rem;
-  margin-bottom: 0.4rem;
+  padding: 0 0.85rem;
+  margin-bottom: 0.5rem;
 }
 
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.7rem 0.85rem;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
   color: #d1fae5;
   text-decoration: none;
   border-radius: 10px;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 500;
+  line-height: 1.35;
   transition: all 0.2s ease;
 }
 
@@ -361,7 +368,7 @@ onMounted(() => {
 }
 
 .sidebar-footer {
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
